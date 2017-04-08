@@ -16,7 +16,11 @@ The new version will use the same processing graph and UI tool but the graphs wi
 
 ## literate programming
 
-This is simply a way to organise code as a book or article. We are very good at reading books and the idea is to use the skills we have to navigate inside written works to help understand complex projects for live arts (which usually contain lots of code for interactivity, image processing, different moments in the show, etc).
+This is a way to organise code and information on the project as a book or article. The idea is to use the skills we have related to written content to help navigate inside complex projects for live arts (which usually contain lots of code for interactivity, image processing, different moments in the show, etc).
+
+Here is an example of literate programming from Eve project:
+
+![Eve programming example](http://i63.tinypic.com/30hro5z.png)
 
 ## live coding
 
