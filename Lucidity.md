@@ -12,7 +12,12 @@ Here are some details on the important parts of this project (graph composition,
 
 ## graph composition
 
-The new version will use the same processing graph and UI tool but the graphs will be distributed throughout the text. In order to build the full graph from the different parts, we use slots or placeholders (nodes whose name start with a "#") and named sub-graphs (identified by a heading starting with "@").
+The new version will use the same processing graph and UI tool but the graphs will be distributed throughout the text. In order to build the full graph from the different parts, we use placeholders (nodes whose name start with a "#") and named sub-graphs called 'branches' (identified by a heading starting with "@").
+
+```
+This is a placeholder: #scene
+This is a branch: @glowfx
+```
 
 ## literate programming
 
@@ -39,5 +44,5 @@ when ( state`midi.note.64` )
 
 // load a scene by plugging it in a slot
 when ( state`sceneId`, id => id === 1 )
-.set ( slot`#scene`, block`@scene1` )
+.connect ( placeholder`#scene`, branch`@scene1` )
 ```
