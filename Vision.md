@@ -129,7 +129,7 @@ type: section
 parts:
  - id: asgl
    disabled: true
- - id: qrft
+ - qrft
 ` ` `
 ```
 
