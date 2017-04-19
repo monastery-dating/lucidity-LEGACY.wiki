@@ -1,0 +1,78 @@
+_This page is a canvas to help tighten the concepts in Lucidity and try to understand and visualise how all the pieces fit together._
+
+Example project X:
+
+---
+
+# 3D setup
+
+We prepare the project with `three.WebGL` for rendering. We also add a slot for full image effects:
+
+```
++-------+
+| #root |        <-- The first element defines where we plug
++-^-----+-----+
+| three.WebGL |
++-^---+-------+
+| #fx |          <-- This is a "slot" named "#fx". A slot can contain type information and then
+|     |              anything plugged in here must respect the same type information throughout the branch (top to bottom).
+|     |              When multiple items are inserted in a slot, it is as if they were stacked on top of each other.
++-^---+--+
+| #scene |       <-- Another "slot" named "#scene"
++-^------+
+```
+
+Elements added to slots are treated in order. The "#scene" slot has exactly the context provided by #fx in its type information.
+
+# Effects
+
+## Glow
+
+We describe the glow effect here, first with the structure:
+
+```
++-----+
+| #fx |        <-- We add this branch to #fx
++-^---+-+
+| @blur |      <-- Named code block used to target parameters and edit code inline
++-^-----+
+```
+
+And then we can edit the code of named parts. When we have an "@" inside the header, this tells us that all the code blocks until we have a header of the same level (with an '@') or a header of lesser level. For example if the '@' is in a `h3` header, it will concern all code until another `h3`, `h2` or `h1` is encountered.
+
+In the source, placeholders are identified by tags in comments: `<frag:nameOfFragment>`
+
+```glsl
+// <frag:fractal>
+// Default content used when the "fractal" fragment is not redefined
+// stays inside the source like this.
+// </frag:fractal>
+```
+
+### @blur.fractal
+
+We can discuss the implementation of the code chunk named "fractal" inside the source.
+
+```glsl
+float fractal (vec2 pix) {
+```
+
+Bits by bits until we have a new header, all code is joined into `@blur.fractal` and is inserted inside the placeholder above.
+
+### @blur.interactivity
+
+The blur effect is enabled when the user presses the C3 key on the keyboard:
+
+```ts
+enabled = midi.note.c3 > 0
+```
+
+# Notes
+
+## Saving branch structure
+
+Parts with branch structure contain a lot of information: structure but also all the sources for the different elements. In the markdown, we have:
+
+```lucidity
+{ type: 'Graph', ... json here }
+```lucidity
