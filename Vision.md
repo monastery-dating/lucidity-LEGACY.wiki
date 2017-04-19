@@ -107,10 +107,10 @@ When serialized, a header of higher level contains the titles of the level below
 
 Any text until the next header.
 
- ```lucidity
- type: section
- parts:
-  - asgl
-  - qrft
- ```
+` ` `lucidity
+type: section
+parts:
+ - asgl
+ - qrft
+` ` `
 ```
