@@ -45,7 +45,7 @@ We describe the glow effect here, first with the structure:
 
 And then we can edit the placeholders of blocks. When we have an "@" inside the header, this tells us that all the code blocks until we have a header of the same level or a header of lesser level. For example if the '@' is in a `h3` header, it will concern all code until another `h3`, `h2` or `h1` is encountered.
 
-In the source, placeholders are identified by tags in comments: `<frag:nameOfFragment>`
+In the source, placeholders are identified by tags in comments: `<frag:nameOfFragment>`. The special placeholder name `source` targets the full source of the block.
 
 ```glsl
 // <frag:fractal>
