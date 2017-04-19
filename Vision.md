@@ -85,3 +85,32 @@ For now, all sources in graph are contained inside this comment block and serial
 ## File-system sync ?
 
 When we have an "@" header, this creates a separate file with the given extension. All text become comments and code blocks of the same language become just code. The other code blocks are kept in comments.
+
+### Structure
+
+All content is serialised like this:
+
+```
++ index.md       <-- h1 header
++ 3DSetup.asgl.md <-- h2 header ("asgl" is the id of this part)
++ Effects.qrft.md <-- h2 header
+  + Effects
+    + Glow.tl8b.md  <-- h3 header
+    + Glow
+      + @blur.fractal.klft.glsl
+```
+
+When serialized, a header of higher level contains the titles of the level below for ordering. For example, the top-most `index.md` would contain:
+
+```
+# This is the foo title
+
+Any text until the next header.
+
+ ```lucidity
+ type: section
+ parts:
+  - asgl
+  - qrft
+ ```
+```
