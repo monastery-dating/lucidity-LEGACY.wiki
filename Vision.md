@@ -81,8 +81,18 @@ enabled = midi.note.c3 > 0
 Parts with branch structure contain a lot of information: structure but also all the sources for the different elements. In the markdown, we have:
 
 ```lucidity
-type: Graph
-nodes: ...
+type: graph
+nodes:
+  root:
+    - atlm
+    - afrw
+  atlm:
+    - pulv
+blocks:
+  afrw:
+    lang: ts
+    source: |
+      // Source code...
 ```
 
 For now, all sources in graph are contained inside this comment block and serialised as YAML so that when we bounce all this as "md" files, the versioning system is not too confused.
