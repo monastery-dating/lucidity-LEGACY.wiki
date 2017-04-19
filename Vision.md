@@ -114,3 +114,5 @@ parts:
  - qrft
 ` ` `
 ```
+
+Since files have a unique id, they can be renamed and moved freely (as long as the id is kept).
