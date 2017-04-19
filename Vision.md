@@ -2,6 +2,11 @@ _This page is a canvas to help tighten the concepts in Lucidity and try to under
 
 _With the current ideas, a project can be exported as a single markdown file which is a nice feature._
 
+### Block names, ids and targets
+
+Source code is divided into blocks, elements that are displayed visually. Each block has a unique id but they can share the same name _as long as this does not resolve in circular loops while assembling the graph_.
+
+To target an element, we can refer to it's name by writing an '@' before, like '@foo'. To target the element's id, we use an '$' (this is mostly for serialisation purpose).
 ---
 
 
@@ -15,19 +20,15 @@ We prepare the project with `three.WebGL` for rendering. We also add a slot for 
 
 ```
 +-------+
-| #root |        <-- The first element defines where we plug
+| @root |        <-- The first element defines where we plug
 +-^-----+-----+
 | three.WebGL |
-+-^---+-------+
-| #fx |          <-- This is a "slot" named "#fx". A slot can contain type information and then
-|     |              anything plugged in here must respect the same type information throughout the branch (top to bottom).
-|     |              When multiple items are inserted in a slot, it is as if they were stacked on top of each other.
-+-^---+--+
-| #scene |       <-- Another "slot" named "#scene"
-+-^------+
++-^-----------+
+| fx |      
++-^-----+
+| scene |
++-^-----+
 ```
-
-Elements added to slots are treated in order. The "#scene" slot has exactly the context provided by #fx in its type information.
 
 # Effects
 
@@ -37,7 +38,7 @@ We describe the glow effect here, first with the structure:
 
 ```
 +------+
-| #fx  |       <-- We add this branch to #fx
+| @fx  |       <-- We add this branch to the block named "fx"
 +-^----+
 | blur |
 +-^----+
@@ -89,9 +90,11 @@ enabled = midi.note.c3 > 0
 
 Parts with branch structure contain a lot of information: structure but also all the sources for the different elements. In the markdown, we have:
 
-```lucidity
-type: graph
-branch: #root
+```yaml
+# The 'lucidity' root element informs that this yaml block is actually code for lucidity
+lucidity: graph
+# Where to connect this branch
+branch: root
 entry: flgm
 nodes:
   flgm:
@@ -103,8 +106,8 @@ blocks:
   flgm:
     name: three.WebGL
     lang: ts
-    source: |
-      // Source code...
+  atlm:
+    name: foo
 # ...
 ```
 
