@@ -49,7 +49,9 @@ In the source, placeholders are identified by tags in comments: `<frag:nameOfFra
 // </frag:fractal>
 ```
 
-### @blur.fractal
+### @blur.fractal.glsl
+
+We need to define the language extension here so that we know how to render this "chapter" as a file.
 
 We can discuss the implementation of the code chunk named "fractal" inside the source.
 
@@ -74,5 +76,12 @@ enabled = midi.note.c3 > 0
 Parts with branch structure contain a lot of information: structure but also all the sources for the different elements. In the markdown, we have:
 
 ```lucidity
-{ type: 'Graph', ... json here }
-```lucidity
+type: Graph
+nodes: ...
+```
+
+For now, all sources in graph are contained inside this comment block and serialised as YAML so that when we bounce all this as "md" files, the versioning system is not too confused.
+
+## File-system sync ?
+
+When we have an "@" header, this creates a separate file with the given extension. All text become comments and code blocks of the same language become just code. The other code blocks are kept in comments.
