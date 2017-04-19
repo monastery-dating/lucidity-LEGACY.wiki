@@ -65,6 +65,8 @@ Note that the compiler knows that this 'blur.frag' source is glsl from the block
 [block name](.[sub-source name]).[placeholder name]
 ```
 
+In headers, we can also use `$` in which case we target the element by unique id.
+
 Example of a chunk of code that will be "copied" in the placeholder 'fractal':
 
 ```glsl
