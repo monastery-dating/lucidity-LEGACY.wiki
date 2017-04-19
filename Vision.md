@@ -1,5 +1,10 @@
 _This page is a canvas to help tighten the concepts in Lucidity and try to understand and visualise how all the pieces fit together._
 
+_With the current ideas, a project can be exported as a single markdown file which is a nice feature._
+
+---
+
+
 Example project X:
 
 ---
