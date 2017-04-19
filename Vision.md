@@ -117,7 +117,7 @@ All content is serialised like this:
       + @blur.fractal.klft.glsl
 ```
 
-When serialized, a header of higher level contains the titles of the level below for ordering. For example, the top-most `index.md` would contain:
+When serialized, a header of higher level contains the ids of the levels below for ordering. For example, the top-most `index.md` would contain:
 
 ```
 # This is the foo title
@@ -127,8 +127,9 @@ Any text until the next header.
 ` ` `lucidity
 type: section
 parts:
- - asgl
- - qrft
+ - id: asgl
+   disabled: true
+ - id: qrft
 ` ` `
 ```
 
