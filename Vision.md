@@ -36,14 +36,14 @@ Elements added to slots are treated in order. The "#scene" slot has exactly the 
 We describe the glow effect here, first with the structure:
 
 ```
-+-----+
-| #fx |        <-- We add this branch to #fx
-+-^---+-+
-| @blur |      <-- Named code block used to target parameters and edit code inline
-+-^-----+
++------+
+| #fx  |       <-- We add this branch to #fx
++-^----+
+| blur |
++-^----+
 ```
 
-And then we can edit the code of named parts. When we have an "@" inside the header, this tells us that all the code blocks until we have a header of the same level (with an '@') or a header of lesser level. For example if the '@' is in a `h3` header, it will concern all code until another `h3`, `h2` or `h1` is encountered.
+And then we can edit the placeholders of blocks. When we have an "@" inside the header, this tells us that all the code blocks until we have a header of the same level or a header of lesser level. For example if the '@' is in a `h3` header, it will concern all code until another `h3`, `h2` or `h1` is encountered.
 
 In the source, placeholders are identified by tags in comments: `<frag:nameOfFragment>`
 
@@ -56,19 +56,22 @@ In the source, placeholders are identified by tags in comments: `<frag:nameOfFra
 
 ### @blur.fractal.glsl
 
-We need to define the language extension here so that we know how to render this "chapter" as a file.
+The `@` tells us that the following code will be glsl to fill placeholder 'fractal' inside 'blur'. Note that if we
+had multiple 'blur' blocks **in the whole graph**, they would **ALL** be concerned by the changes we do here. WeThis is called "copy-paste inheritance".
 
-We can discuss the implementation of the code chunk named "fractal" inside the source.
+Note that we need to define the language extension 'glsl' in the header so that we know how to render this "chapter" as a file.
+
+Example of a chunk of code that will be "copied" in the placeholder 'fractal':
 
 ```glsl
 float fractal (vec2 pix) {
 ```
 
-Bits by bits until we have a new header, all code is joined into `@blur.fractal` and is inserted inside the placeholder above.
+Bits by bits until we have a new header, all code is joined and is inserted inside the placeholder 'blur.fractal'.
 
 ### @blur.interactivity
 
-The blur effect is enabled when the user presses the C3 key on the keyboard:
+Here we can have another placeholder for the same block. We can write text like: the blur effect is enabled when the user presses the C3 key on the keyboard:
 
 ```ts
 enabled = midi.note.c3 > 0
@@ -82,14 +85,16 @@ Parts with branch structure contain a lot of information: structure but also all
 
 ```lucidity
 type: graph
+branch: #root
+entry: flgm
 nodes:
-  root:
+  flgm:
     - atlm
     - afrw
   atlm:
     - pulv
 blocks:
-  afrw:
+  flgm:
     name: three.WebGL
     lang: ts
     source: |
