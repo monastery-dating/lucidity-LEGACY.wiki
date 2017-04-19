@@ -54,12 +54,16 @@ In the source, placeholders are identified by tags in comments: `<frag:nameOfFra
 // </frag:fractal>
 ```
 
-### @blur.fractal.glsl
+### @blur.frag.fractal
 
 The `@` tells us that the following code will be glsl to fill placeholder 'fractal' inside 'blur'. Note that if we
-had multiple 'blur' blocks **in the whole graph**, they would **ALL** be concerned by the changes we do here. WeThis is called "copy-paste inheritance".
+had multiple 'blur' blocks **in the whole graph**, they would **ALL** be concerned by the changes we do here. This is called "copy-paste inheritance". It forces all blocks with the same name to have the same language.
 
-Note that we need to define the language extension 'glsl' in the header so that we know how to render this "chapter" as a file.
+Note that the compiler knows that this 'blur.frag' source is glsl from the block's sources definitions. The format for targeting a placeholder is:
+
+```
+[block name](.[sub-source name]).[placeholder name]
+```
 
 Example of a chunk of code that will be "copied" in the placeholder 'fractal':
 
